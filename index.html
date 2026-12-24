@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grow Agent · Razorpay Agent Studio (Concept)</title>
+<style>
+:root{
+  --navy:#02042B; --navy2:#0A1A4A; --blue:#3395FF; --blue-d:#1E6FE0; --blue-l:#E7F1FF; --ink:#141B2E; --muted:#5f6b84;
+  --line:#e4e9f2; --bg:#f4f7fc; --card:#ffffff; --green:#1E6FE0; --green-l:#E7F1FF; --amber:#5f6b84; --amber-l:#eef1f7; --red:#c0453f; --slate:#a7b2cb;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 90px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topbar{background:var(--navy);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.2px}
+.brand .mark{width:28px;height:28px;border-radius:7px;background:#fff;display:grid;place-items:center;padding:3px}
+.brand .mark img{width:100%;height:100%;object-fit:contain;display:block}
+.brand small{font-weight:500;opacity:.7;font-size:12px}
+.merchant{margin-left:auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600}
+.merchant .av{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:11px}
+.badge-concept{font-size:11px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 9px;border-radius:6px;opacity:.9}
+.tabs{display:flex;gap:4px;background:var(--navy2);padding:0 18px;overflow-x:auto}
+.tab{background:none;border:none;color:#c3cce6;padding:13px 14px;font-size:13.5px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tab .n{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:12px}
+.tab.active{color:#fff;border-bottom-color:var(--blue)}
+.tab.active .n{background:var(--blue)}
+.tab.done .n{background:var(--green)}
+</style>
+<div class="topbar">
+  <div class="brand"><span class="mark"><img src="data:image/png;base64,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" alt="Razorpay"></span> Razorpay <span style="opacity:.85">Agent Studio</span> <small>built on Claude Agent SDK</small></div>
+  <div class="merchant"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span> Scoop &amp; Co.</div>
+</div>
+<div class="tabs" id="tabs">
+  <button class="tab active" data-go="1"><span class="n">1</span> Marketplace</button>
+  <button class="tab" data-go="2"><span class="n">2</span> Configure</button>
+  <button class="tab" data-go="3"><span class="n">3</span> Review &amp; Approve</button>
+  <button class="tab" data-go="4"><span class="n">4</span> Performance</button>
+  <button class="tab" data-go="5"><span class="n">5</span> Under the hood</button>
+</div>
+
+<div class="wrap">
+
+<style>
+.screen{display:none;padding-top:26px}
+.screen.active{display:block}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--blue)}
+.lead{color:var(--muted);margin:6px 0 20px;max-width:680px}
+.agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:9px}
+.agent .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;background:var(--blue-l)}
+.agent h3{font-size:15.5px}
+.agent p{margin:0;font-size:13px;color:var(--muted);flex:1}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;display:inline-block}
+.pill.recovery{background:#eef0f6;color:#5e6a85}
+.pill.growth{background:var(--blue);color:#fff}
+.agent .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.btn{border:none;border-radius:9px;padding:9px 15px;font-size:13.5px;font-weight:700}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn.installed{background:var(--green-l);color:var(--green);border:none;font-weight:700}
+.agent.hero{border:1.5px solid var(--blue);box-shadow:0 8px 24px rgba(43,132,234,.12);position:relative}
+.agent.hero .ico{background:var(--blue-l)}
+.whitespace{margin-top:20px;background:var(--blue-l);border:1px dashed var(--blue);border-radius:12px;padding:13px 16px;font-size:13.5px;color:var(--navy)}
+.whitespace b{color:var(--blue)}
+</style>
+<section class="screen active" id="s1">
+  <div class="eyebrow">Agent Studio · Marketplace</div>
+  <h1 style="font-size:24px;margin-top:4px">Hire an AI agent for one job</h1>
+  <p class="lead">Each agent is a specialist that monitors your Razorpay data and acts for you, with a full audit trail and your approval. Today's agents all handle <b>recovery &amp; operations</b>. One slot is empty.</p>
+  <div class="agent-grid">
+    <div class="agent">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:21px;height:21px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="pill recovery">Recovery</span>
+      <h3>Dispute Auto-Responder</h3>
+      <p>Drafts and files evidence for chargebacks automatically.</p>
+      <div class="foot"><button class="btn installed sm">✓ Installed</button></div>
+    </div>
+    <div class="agent">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:21px;height:21px;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div><span class="pill recovery">Recovery</span>
+      <h3>Cart Recovery</h3>
+      <p>Wins back abandoned checkouts with timed nudges.</p>
+      <div class="foot"><button class="btn installed sm">✓ Installed</button></div>
+    </div>
+    <div class="agent">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:21px;height:21px;"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><span class="pill recovery">Operations</span>
+      <h3>Cashflow Forecaster</h3>
+      <p>Predicts settlements and flags shortfalls early.</p>
+      <div class="foot"><button class="btn installed sm">✓ Installed</button></div>
+    </div>
+    <div class="agent hero">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:21px;height:21px;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><span class="pill growth">Growth · NEW</span>
+      <h3>Grow Agent: Win-Back &amp; Wallet-Share</h3>
+      <p>Spots loyalty customers going quiet, sees where their spend is leaking, and wins back their next visit. You approve every message.</p>
+      <div class="foot"><button class="btn primary" id="installBtn">Install agent</button></div>
+    </div>
+  </div>
+  <div class="whitespace"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;vertical-align:-3px;margin-right:3px;"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg> <b>Why this is the opportunity:</b> every live agent recovers or operates. There is <b>no agent that grows repeat revenue</b>. The Grow Agent fills that gap, extending the platform instead of recreating it.</div>
+</section>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h3{font-size:15px;margin-bottom:4px}
+.panel .hint{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+textarea.nl{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:13px;font-size:14px;font-family:inherit;line-height:1.55;color:var(--ink);resize:vertical;min-height:130px;background:#fcfdff}
+textarea.nl:focus{outline:none;border-color:var(--blue)}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:4px}
+.ctrl label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.ctrl .val{font-weight:700;color:var(--blue)}
+.ctrl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--blue) 0%,var(--blue) var(--p,30%),var(--line) var(--p,30%),var(--line) 100%)}
+.ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 1px 3px rgba(2,4,43,.25)}
+.ctrl input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:var(--line)}
+.ctrl input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--blue)}
+.ctrl input[type=range]::-moz-range-thumb{width:16px;height:16px;border:2px solid #fff;border-radius:50%;background:var(--blue)}
+.ctrl select{width:100%;padding:9px;border:1.5px solid var(--line);border-radius:9px;font-size:13.5px;font-family:inherit;background:#fff}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button.on{border-color:var(--blue);background:var(--blue-l);color:var(--navy)}
+.guard{background:var(--blue-l);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--navy);display:flex;gap:9px;margin-top:4px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.preset{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.preset.on{border-color:var(--blue);background:var(--blue-l);color:var(--navy)}
+.info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#dfe5f1;color:#5e6a85;font-size:10px;font-weight:700;font-style:italic;margin-left:3px;cursor:help;position:relative;vertical-align:middle}
+.info .tip{display:none;position:absolute;bottom:135%;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:11.5px;font-weight:500;font-style:normal;line-height:1.45;padding:8px 10px;border-radius:8px;width:190px;z-index:20;box-shadow:0 6px 18px rgba(11,31,77,.25)}
+.info:hover .tip,.info:focus .tip{display:block}
+</style>
+<section class="screen" id="s2">
+  <div class="eyebrow">Configure · Grow Agent</div>
+  <h1 style="font-size:23px;margin-top:4px">Set up your Grow Agent</h1>
+  <p class="lead">No code needed. Describe the agent in your own words, or start from a template. Your limits below stay in sync.</p>
+  <div class="panel">
+    <h3>What should it do?</h3>
+    <div class="hint">Describe it in your own words.</div>
+    <textarea class="nl" id="nlspec">Watch my Scoop Club members. When a regular who used to visit every couple of weeks hasn't come in for about 3 weeks, draft a friendly win-back with a small treat and show me the list to approve.</textarea>
+    <div class="hint" style="margin-top:12px">Not sure where to start? Tap a template:</div>
+    <div class="presets">
+      <button class="preset" data-spec="Watch my Scoop Club members. When a regular who used to visit every couple of weeks hasn't come in for about 3 weeks, draft a friendly win-back with a small treat and show me the list to approve.">Win back quiet regulars</button>
+      <button class="preset" data-spec="Watch my Scoop Club members whose spend is dropping. When someone's basket has shrunk a lot over a few weeks, draft an offer to bring their order back up and show me to approve.">Save shrinking baskets</button>
+      <button class="preset" data-spec="Find Scoop Club members who haven't visited in over a month. Draft a come-back offer timed to their usual visit day and show me the batch before anything sends.">Re-engage lapsed members</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Your limits</h3>
+    <div class="hint">The agent never goes past these.</div>
+    <div class="ctrls">
+      <div class="ctrl"><label>Reach out after: <span class="val" id="qtv">3 weeks</span> <span class="info" tabindex="0">i<span class="tip">How long a customer stays away, past their usual visits, before the agent flags them.</span></span></label><input type="range" id="qt" min="1" max="8" value="3"></div>
+      <div class="ctrl"><label>Biggest offer allowed: <span class="val" id="ofv">15%</span> <span class="info" tabindex="0">i<span class="tip">The largest treat or discount the agent can ever give. Protects your margin.</span></span></label><input type="range" id="of" min="5" max="40" value="15"></div>
+      <div class="ctrl"><label>Contact at most: <span class="val" id="fcv">1 / month</span> <span class="info" tabindex="0">i<span class="tip">The most times one customer can be messaged, so no one feels spammed.</span></span></label><input type="range" id="fc" min="1" max="4" value="1"></div>
+      <div class="ctrl"><label>Where to send <span class="info" tabindex="0">i<span class="tip">The channel the win-back goes out through, via your own CRM.</span></span></label><select id="chan"><option>WhatsApp (via CRM)</option><option>SMS (via CRM)</option><option>Email (via CRM)</option><option>Razorpay consented channel</option></select></div>
+    </div>
+    <div style="margin-top:14px"><label style="font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px">Who presses send? <span class="info" tabindex="0">i<span class="tip">Review each batch yourself, or let the agent send within your limits.</span></span></label>
+      <div class="seg"><button class="on" data-seg="appr">I review each batch</button><button data-seg="appr">Auto, within my limits</button></div>
+    </div>
+    <div class="guard" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-3px;margin-right:4px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Acts only on your consented Scoop Club members. Any cross-merchant signal is aggregated &amp; anonymised: never a named customer or named competitor.</div>
+  </div>
+  <button class="btn primary" id="activateBtn" style="padding:12px 22px">Activate agent →</button>
+</section>
+
+<style>
+.alertbar{background:var(--blue-l);border:1px solid #bcd9ff;border-radius:12px;padding:13px 16px;display:flex;gap:11px;align-items:center;font-size:14px;color:var(--navy);font-weight:600;margin-bottom:14px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:600}
+.stat .v{font-size:21px;font-weight:800;margin-top:2px}
+.insight{background:linear-gradient(100deg,#eef4ff,#f6fbff);border:1px solid #d4e4fc;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;color:var(--navy);display:flex;gap:11px}
+.insight b{color:var(--blue)}
+.opp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;transition:opacity .2s}
+.opp .row1{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.opp h3{font-size:15.5px}
+.opp .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.risk{font-size:15px;font-weight:800;color:var(--amber);white-space:nowrap}
+.leak{font-size:12.5px;background:#eef1f7;color:#55617c;border-radius:7px;padding:5px 10px;display:inline-block;margin-top:10px}
+.bubble{background:var(--blue-l);border-radius:12px;border-top-left-radius:3px;padding:11px 13px;font-size:13.5px;margin:12px 0;max-width:460px;color:var(--ink);position:relative}
+.bubble .wa{font-size:11px;color:var(--blue-d);font-weight:700;margin-bottom:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.opp.approved{border-color:var(--green);background:var(--green-l)}
+.opp.stopped{opacity:.5}
+.resolved{display:none;font-size:13.5px;font-weight:700}
+.opp.approved .resolved{display:block;color:var(--green)}
+.opp.stopped .resolved{display:block;color:var(--muted)}
+.opp.approved .live,.opp.stopped .live{display:none}
+.tag-ill{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px;margin-left:8px;vertical-align:middle}
+</style>
+<section class="screen" id="s3">
+  <div class="eyebrow">Grow Agent · Review &amp; Approve</div>
+  <div class="alertbar"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> <span>Agent requires action: 3 win-back opportunities found. Nothing is sent until you approve.</span></div>
+  <div class="summary">
+    <div class="stat"><div class="k">Opportunities</div><div class="v" id="sOpp">3</div></div>
+    <div class="stat"><div class="k">Revenue at risk / mo</div><div class="v" id="sRisk" style="color:var(--amber)">₹12.6L</div></div>
+    <div class="stat"><div class="k">Approved → recovering</div><div class="v" id="sRec" style="color:var(--green)">₹0</div></div>
+  </div>
+  <div class="insight"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg> <div><b>Network signal only Razorpay can see:</b> ~41% of your lapsed Scoop Club members are spending more at quick-commerce apps. Your CRM can't see this: it's aggregated &amp; anonymised across the Razorpay network (spend by merchant, not by item).</div></div>
+
+  <div style="font-size:12px;color:var(--muted);margin:2px 0 14px 2px">Ranked by <b>lifetime value at risk</b>, not just this month's spend. Each draft uses the smallest offer likely to work, and the agent won't repeat-discount the same member.</div>
+
+  <div style="background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line)">
+      <div style="font-size:13px;font-weight:700;color:var(--navy)">When to send <span class="info" tabindex="0">i<span class="tip">The agent recommends each member's best time. Switch to a fixed time to send everyone together.</span></span></div>
+      <div class="seg" id="timeSeg"><button class="on" data-time="ai">AI picks each member's best time</button><button data-time="fixed">Send Saturday 11am</button></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 0">
+      <div style="font-size:13px;font-weight:700;color:var(--navy)">Who to reach <span class="info" tabindex="0">i<span class="tip">By default we keep a small group aside so we can measure what's working. Choose Reach everyone to message all eligible members.</span></span></div>
+      <div class="seg" id="reachSeg"><button class="on" data-reach="sample">Keep a small test group</button><button data-reach="all">Reach everyone</button></div>
+    </div>
+  </div>
+
+  <div class="opp" id="c1" data-risk="8.4">
+    <div class="row1"><div><h3>Fortnightly regulars gone quiet</h3><div class="meta">2,340 Scoop Club members · visited every ~14 days · silent 24+ days</div></div><div class="risk">₹8.4L / mo</div></div>
+    <div class="leak">↳ ~44% of this cohort now spending more at quick-commerce apps</div>
+    <div class="bubble"><div class="wa">WhatsApp · drafted by agent</div>Hi Aravind 👋 We've missed you at Scoop &amp; Co.! Your favourite <b>Belgian Dark Chocolate</b> is back. Here's a <b>free single scoop</b> on your next visit this weekend 🍨 Valid Sat to Sun at your Indiranagar outlet.</div>
+    <div class="live actions">
+      <button class="btn primary sm" onclick="resolve('c1',true)">✓ Approve &amp; schedule</button>
+      <button class="btn ghost sm" onclick="alert('Opens the message editor (not wired in this concept).')">Edit</button>
+      <button class="btn ghost sm" onclick="resolve('c1',false)">Stop</button>
+    </div>
+    <div class="resolved"></div>
+  </div>
+
+  <div class="opp" id="c2" data-risk="2.9">
+    <div class="row1"><div><h3>Shrinking-basket loyalists</h3><div class="meta">1,180 members · basket value down 38% over 6 weeks</div></div><div class="risk">₹2.9L / mo</div></div>
+    <div class="leak">↳ trading down to smaller orders, an early churn signal</div>
+    <div class="bubble"><div class="wa">WhatsApp · drafted by agent</div>Treat yourself, Meghna! 🍨 Buy any sundae this week and we'll add a <b>free premium topping</b> on us. Because the little things taste better together.</div>
+    <div class="live actions">
+      <button class="btn primary sm" onclick="resolve('c2',true)">✓ Approve &amp; schedule</button>
+      <button class="btn ghost sm" onclick="alert('Opens the message editor (not wired in this concept).')">Edit</button>
+      <button class="btn ghost sm" onclick="resolve('c2',false)">Stop</button>
+    </div>
+    <div class="resolved"></div>
+  </div>
+
+  <div class="opp" id="c3" data-risk="1.3">
+    <div class="row1"><div><h3>Lapsed birthday-month club</h3><div class="meta">760 members · no visit 40+ days · birthday this month</div></div><div class="risk">₹1.3L / mo</div></div>
+    <div class="leak">↳ high-value cohort, avg 2.1× basket on birthday visits</div>
+    <div class="bubble"><div class="wa">WhatsApp · drafted by agent</div>Happy birthday month, Karan! 🎂 Your birthday treat is waiting: a <b>free celebration sundae</b> when you visit before the 30th. Come celebrate with us 🎉</div>
+    <div class="live actions">
+      <button class="btn primary sm" onclick="resolve('c3',true)">✓ Approve &amp; schedule</button>
+      <button class="btn ghost sm" onclick="alert('Opens the message editor (not wired in this concept).')">Edit</button>
+      <button class="btn ghost sm" onclick="resolve('c3',false)">Stop</button>
+    </div>
+    <div class="resolved"></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted)">Why an agent, not a rule? It sets each customer's cycle individually, prioritises by wallet upside, and learns which offer/timing/channel actually brings people back.</p>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px}
+.kpi .k{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:24px;font-weight:800;margin-top:3px}
+.kpi .d{font-size:12px;font-weight:700;color:var(--green);margin-top:2px}
+.chartcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.bars{display:flex;align-items:flex-end;gap:16px;height:150px;margin-top:16px;padding-top:6px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar .fill{width:100%;max-width:54px;background:linear-gradient(var(--blue),var(--blue-d));border-radius:7px 7px 0 0}
+.bar .lab{font-size:11.5px;color:var(--muted);font-weight:600}
+.bar .amt{font-size:11.5px;font-weight:700;color:var(--navy)}
+.log{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+.log .e{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.log .e:last-child{border-bottom:none}
+.log .t{color:var(--muted);font-size:12px;white-space:nowrap;min-width:92px}
+.log .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.learn{background:var(--blue-l);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--navy);margin-top:16px}
+</style>
+<section class="screen" id="s4">
+  <div class="eyebrow">Grow Agent · Performance</div>
+  <h1 style="font-size:23px;margin-top:4px">Last 30 days</h1>
+  <p class="lead">Every number traces to an action you approved.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="k">Revenue recovered</div><div class="v" style="color:var(--green)">₹6.2L</div><div class="d" id="kpiRevSub">from ₹12.6L at risk</div></div>
+    <div class="kpi"><div class="k">Repeat-rate lift</div><div class="v">+7.4pp</div><div class="d">▲ vs prior month</div></div>
+    <div class="kpi"><div class="k">Win-back conversion</div><div class="v">23%</div><div class="d" id="kpiConvSub">of nudged members</div></div>
+    <div class="kpi"><div class="k">Messages sent</div><div class="v">4,280</div><div class="d" style="color:var(--muted)">96% approval rate</div></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);margin:-2px 0 14px">After <b>₹0.8L</b> in offer costs, net recovered is about <b>₹5.4L</b>. The agent optimises net lifetime value, not gross sales: it uses the smallest nudge that works and caps repeat discounts, so loyal customers don't get spoilt into waiting for deals.</p>
+  <div class="chartcard" id="chartSample">
+    <h3 style="font-size:14.5px">Win-back by week: with the agent vs without</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:5px 0 2px">On a sample, we compare a group the agent messaged with a similar group it left alone. The gap each week is the agent's doing.</p>
+    <div style="display:flex;gap:18px;font-size:11.5px;font-weight:600;color:var(--muted);margin:10px 0 2px">
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--slate);vertical-align:middle;margin-right:6px"></span>Without the agent</span>
+      <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--green);vertical-align:middle;margin-right:6px"></span>With the agent</span>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:6px">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div style="display:flex;align-items:flex-end;justify-content:center;gap:6px;height:124px;width:100%">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px">₹0.35L</div><div style="width:22px;height:14%;background:var(--slate);border-radius:5px 5px 0 0"></div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:2px">₹0.9L</div><div style="width:22px;height:36%;background:var(--green);border-radius:5px 5px 0 0"></div></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Wk 1</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div style="display:flex;align-items:flex-end;justify-content:center;gap:6px;height:124px;width:100%">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px">₹0.55L</div><div style="width:22px;height:22%;background:var(--slate);border-radius:5px 5px 0 0"></div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:2px">₹1.4L</div><div style="width:22px;height:56%;background:var(--green);border-radius:5px 5px 0 0"></div></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Wk 2</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div style="display:flex;align-items:flex-end;justify-content:center;gap:6px;height:124px;width:100%">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px">₹0.65L</div><div style="width:22px;height:26%;background:var(--slate);border-radius:5px 5px 0 0"></div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:2px">₹1.7L</div><div style="width:22px;height:68%;background:var(--green);border-radius:5px 5px 0 0"></div></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Wk 3</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div style="display:flex;align-items:flex-end;justify-content:center;gap:6px;height:124px;width:100%">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div style="font-size:10px;font-weight:700;color:var(--muted);margin-bottom:2px">₹0.85L</div><div style="width:22px;height:34%;background:var(--slate);border-radius:5px 5px 0 0"></div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:2px">₹2.2L</div><div style="width:22px;height:88%;background:var(--green);border-radius:5px 5px 0 0"></div></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:600">Wk 4</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:12px 0 0">Four weeks in, the agent is bringing back roughly <b>2.5x</b> what these members would have returned on their own.</p>
+  </div>
+  <div class="chartcard" id="chartAll" style="display:none">
+    <h3 style="font-size:14.5px">Revenue recovered by week</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:5px 0 2px">You chose to reach everyone, so there is no held-back group to compare against. We show what came back, and estimate the agent's lift from a staggered rollout and network benchmarks.</p>
+    <div class="bars">
+      <div class="bar"><div class="amt">₹0.9L</div><div class="fill" style="height:24%"></div><div class="lab">Wk 1</div></div>
+      <div class="bar"><div class="amt">₹1.4L</div><div class="fill" style="height:38%"></div><div class="lab">Wk 2</div></div>
+      <div class="bar"><div class="amt">₹1.7L</div><div class="fill" style="height:47%"></div><div class="lab">Wk 3</div></div>
+      <div class="bar"><div class="amt">₹2.2L</div><div class="fill" style="height:62%"></div><div class="lab">Wk 4</div></div>
+    </div>
+  </div>
+  <h3 style="font-size:14.5px;margin:0 0 10px 4px">Audit trail: every action logged</h3>
+  <div class="log">
+    <div class="e"><div class="ic" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.6" y2="16.6"/></svg></div><div class="t">04 Jun · 09:12</div><div>Agent flagged <b>2,340</b> fortnightly regulars going quiet · ₹8.4L at risk</div></div>
+    <div class="e"><div class="ic" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><polyline points="20 6 9 17 4 12"/></svg></div><div class="t">04 Jun · 10:05</div><div>You <b>approved</b> the "Fortnightly regulars" batch (2,340 messages)</div></div>
+    <div class="e"><div class="ic" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div><div class="t">04 Jun · 11:00</div><div>2,340 WhatsApp win-backs sent via CRM · timed to Saturday 11am</div></div>
+    <div class="e"><div class="ic" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="t">08 Jun · 18:30</div><div><b>312 members returned</b> · ₹1.9L recovered · avg basket ₹610</div></div>
+    <div class="e"><div class="ic" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="t">09 Jun · 14:20</div><div>You <b>stopped</b> one draft before send; logged, not delivered</div></div>
+  </div>
+  <div class="learn"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;vertical-align:-3px;margin-right:4px;"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg> <b>Agent learned:</b> Saturday 11am WhatsApp + a free-scoop offer converts best for the fortnightly cohort (<b>+6pp</b> vs a flat discount). It will prioritise that pattern next cycle.</div>
+  <div class="learn" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;vertical-align:-3px;margin-right:4px;"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg> <b>Agent learned:</b> ~180 members only ever buy with a discount and never at full price. The agent will stop discounting them and try a non-offer nudge instead, to protect margin and avoid training people to wait for deals.</div>
+</section>
+
+<style>
+.hood-intro{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:640px}
+.hood{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.hpart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px}
+.hpart .hi{font-size:22px;margin-bottom:6px}
+.hpart h3{font-size:15px;margin:3px 0}
+.hpart p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.hpart .tag{font-size:11px;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.hloop{margin-top:16px;background:#eef4ff;border:1px solid #d4e4fc;border-radius:12px;padding:15px 17px;font-size:13.5px}
+.hloop b{color:var(--navy)}
+</style>
+<section class="screen" id="s5">
+  <div class="eyebrow">Grow Agent · Under the hood</div>
+  <h1 style="font-size:23px;margin-top:4px">How the agent actually works</h1>
+  <p class="hood-intro">Built like a capable new employee: a few simple parts working together. No data upload needed; it already lives where your payments are.</p>
+  <div class="hood">
+    <div class="hpart"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="#3395FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;display:block;"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg></div><div class="tag">Brain</div><h3>The AI model</h3><p>Reasons through each decision: who's drifting, who's worth winning back.</p></div>
+    <div class="hpart"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="#3395FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;display:block;"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><div class="tag">Memory</div><h3>Remembers habits</h3><p>Each customer's buying rhythm and which offers worked before.</p></div>
+    <div class="hpart"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="#3395FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;display:block;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="tag">Tools</div><h3>What it can use</h3><p>Your Razorpay data, the scoring models, and WhatsApp / your CRM to send.</p></div>
+    <div class="hpart"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="#3395FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;display:block;"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/></svg></div><div class="tag">Connector · MCP</div><h3>Plugs in safely</h3><p>A universal adapter into Razorpay's data and your CRM, securely and with permission.</p></div>
+    <div class="hpart"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="#3395FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;display:block;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div><div class="tag">Human check</div><h3>You stay in control</h3><p>Always shows you the batch and waits for your approval before acting.</p></div>
+    <div class="hpart"><div class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="#3395FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;display:block;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M20.5 15a9 9 0 0 1-14.9 3.4L1 14"/></svg></div><div class="tag">Learns</div><h3>Gets better</h3><p>Checks who came back and improves its offers, timing and targeting.</p></div>
+  </div>
+  <div class="hloop"><svg viewBox="0 0 24 24" fill="none" stroke="#1E6FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-3px;margin-right:4px;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10"/><path d="M20.5 15a9 9 0 0 1-14.9 3.4L1 14"/></svg> <b>The loop (called “reason &amp; act”):</b> &nbsp;See who's drifting → think who's worth it &amp; how → act (draft + schedule) → you approve → send → check the result → learn. Then repeat, a little smarter each time.</div>
+</section>
+
+</div>
+
+<style>
+.trust{position:fixed;bottom:0;left:0;right:0;background:var(--navy);color:#cdd6ec;font-size:12px;padding:9px 18px;text-align:center;z-index:5}
+.trust b{color:#fff}
+</style>
+<div class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:4px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <b>Acts only on your consented loyalty members</b> · cross-merchant signals aggregated &amp; anonymised · every action logged · <b>you approve everything</b></div>
+
+<script>
+var state={screen:1,installed:false,sendMode:'ai',reachMode:'sample',c1:'pending',c2:'pending',c3:'pending'};
+function go(n){
+  state.screen=n;
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});
+  document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.tab').forEach(function(t){
+    var g=+t.getAttribute('data-go');
+    t.classList.toggle('active',g===n);
+  });
+  if(state.installed){document.querySelectorAll('.tab')[0].classList.add('done');}
+  window.scrollTo(0,0);
+  if(location.hash!=='#s'+n){history.replaceState(null,'','#s'+n);}
+  snap();
+}
+function updateSummary(){
+  var pending=0,recovering=0,atrisk=0;
+  ['c1','c2','c3'].forEach(function(id){
+    var amt=parseFloat(document.getElementById(id).getAttribute('data-risk'));
+    if(state[id]==='pending'){pending++;atrisk+=amt;}
+    else if(state[id]==='approved'){recovering+=amt;}
+  });
+  document.getElementById('sOpp').textContent=pending;
+  document.getElementById('sRisk').textContent='₹'+atrisk.toFixed(1)+'L';
+  document.getElementById('sRec').textContent=recovering>0?('₹'+recovering.toFixed(1)+'L'):'₹0';
+}
+function applyCard(id){
+  var el=document.getElementById(id);
+  el.classList.remove('approved','stopped');
+  var r=el.querySelector('.resolved');
+  if(state[id]==='approved'){el.classList.add('approved');r.textContent=(state.sendMode==='fixed')?'✓ Approved · scheduled for Saturday 11am':'✓ Approved · agent will send at each member\'s best time';}
+  else if(state[id]==='stopped'){el.classList.add('stopped');r.textContent='Stopped · nothing sent';}
+}
+function resolve(id,ok){
+  state[id]=ok?'approved':'stopped';
+  applyCard(id);updateSummary();snap();
+}
+function updateReach(){
+  var all=(state.reachMode==='all');
+  var s=document.getElementById('chartSample'), a=document.getElementById('chartAll');
+  if(s)s.style.display=all?'none':'block';
+  if(a)a.style.display=all?'block':'none';
+  var rSeg=document.getElementById('reachSeg');
+  if(rSeg){rSeg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on', x.getAttribute('data-reach')===state.reachMode);});}
+  var revSub=document.getElementById('kpiRevSub'), convSub=document.getElementById('kpiConvSub');
+  if(revSub)revSub.textContent=all?'from ₹12.6L at risk':'▲ +₹3.8L vs without the agent';
+  if(convSub)convSub.textContent=all?'of nudged members':'▲ +14pp vs 9% without';
+}
+function render(){
+  go(state.screen);
+  ['c1','c2','c3'].forEach(applyCard);
+  updateSummary();
+  updateReach();
+  if(state.installed){document.querySelectorAll('.tab')[0].classList.add('done');}
+}
+function snap(){ if(window.claude&&window.claude.hot){window.claude.hot.snapshot(function(){return state;});} }
+
+document.getElementById('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(b){go(+b.getAttribute('data-go'));}
+});
+document.getElementById('installBtn').addEventListener('click',function(){
+  state.installed=true; this.textContent='✓ Installing…';
+  document.querySelectorAll('.tab')[0].classList.add('done');
+  setTimeout(function(){go(2);},350);
+});
+document.getElementById('activateBtn').addEventListener('click',function(){go(3);});
+function setFill(s){var mn=+s.min,mx=+s.max,v=+s.value;s.style.setProperty('--p',((v-mn)/(mx-mn)*100)+'%');}
+function bind(id,fmt,target){var s=document.getElementById(id);if(!s)return;var upd=function(){document.getElementById(target).textContent=fmt(s.value);setFill(s);};s.addEventListener('input',upd);upd();}
+bind('qt',function(v){return v+(v==1?' week':' weeks');},'qtv');
+bind('of',function(v){return v+'%';},'ofv');
+bind('fc',function(v){return v+' / month';},'fcv');
+document.querySelectorAll('.seg').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');});});
+var tSeg=document.getElementById('timeSeg'); if(tSeg){tSeg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.sendMode=b.getAttribute('data-time');['c1','c2','c3'].forEach(applyCard);snap();});}
+var rSeg=document.getElementById('reachSeg'); if(rSeg){rSeg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.reachMode=b.getAttribute('data-reach');updateReach();snap();});}
+document.querySelectorAll('.preset').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.preset').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('nlspec').value=b.getAttribute('data-spec');});});
+
+var start=function(data){ if(data&&data.screen){state=Object.assign(state,data);}
+  var h=location.hash.match(/^#s([1-5])$/); if(h&&!(data&&data.screen)){state.screen=+h[1];}
+  render();
+};
+if(window.claude&&window.claude.hot&&window.claude.hot.ready){window.claude.hot.ready(start);}else{start(null);}
+window.addEventListener('hashchange',function(){var h=location.hash.match(/^#s([1-5])$/);if(h)go(+h[1]);});
+</script>
+</body>
+</html>
